@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b35"><title>StaffSync — People Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="StaffSync home"><span class="brand-mark">S</span><span>staff<span class="brand-light">sync</span></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav class="nav-menu" aria-label="Main navigation">
+      <button class="nav-link active" data-page="dashboard"><span>▦</span> Overview</button>
+      <button class="nav-link" data-page="employees"><span>♙</span> Employees</button>
+      <button class="nav-link" data-page="attendance"><span>◷</span> Attendance</button>
+      <button class="nav-link" data-page="leaves"><span>▤</span> Leave management <span class="nav-count" id="pendingNav">0</span></button>
+      <button class="nav-link" data-page="payroll"><span>₹</span> Payroll</button>
+      <button class="nav-link" data-page="performance"><span>↗</span> Performance</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="workspace-label">PREFERENCES</div>
+      <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+      <div class="admin-card"><div class="avatar">A</div><div><strong>Workspace Admin</strong><small>Demo workspace</small></div><span class="online-dot"></span></div>
+      <div class="sidebar-foot">STAFFSYNC WORKSPACE · DEMO</div>
+    </div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+      <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbPage">Overview</strong></div>
+      <div class="top-actions">
+        <label class="global-search"><span>⌕</span><input id="globalSearch" placeholder="Search employees..." aria-label="Search employees"><kbd>⌘ K</kbd></label>
+        <button class="icon-btn" id="themeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button>
+        <button class="icon-btn notification-btn" id="notificationBtn" title="Notifications" aria-label="Show notifications">♧<i id="notificationDot"></i></button>
+        <span class="today-label" id="todayLabel"></span><div class="top-avatar">A</div>
+      </div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="page-heading"><div><p class="eyebrow">PEOPLE OPERATIONS</p><h1>Good day, Admin <span class="wave">✦</span></h1><p class="muted">Here’s your workforce snapshot for today.</p></div><button class="primary-btn" data-goto="employees">＋ Add employee</button></div>
+      <div class="stat-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total employees</span><span class="stat-icon blue">♙</span></div><strong id="totalStat">0</strong><small><span class="positive">●</span> Active workforce</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Present today</span><span class="stat-icon green">✓</span></div><strong id="presentStat">0</strong><small id="presentHint">Attendance recorded today</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Absent today</span><span class="stat-icon orange">◷</span></div><strong id="absentStat">0</strong><small>Based on today's records</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Pending leave</span><span class="stat-icon purple">▤</span></div><strong id="pendingStat">0</strong><small>Requests need your attention</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel chart-panel"><div class="panel-heading"><div><h2>Workforce overview</h2><p class="muted">Employees by department</p></div><span class="soft-chip">Live data</span></div><div class="department-chart" id="departmentChart"></div></article>
+        <article class="panel"><div class="panel-heading"><div><h2>Attendance today</h2><p class="muted">Current attendance breakdown</p></div></div><div class="attendance-visual" id="attendanceVisual"><div class="donut"><span id="attendancePercent">0%</span></div><div class="legend" id="attendanceLegend"></div></div></article>
+      </div>
+      <div class="dashboard-grid lower-grid">
+        <article class="panel"><div class="panel-heading"><div><h2>Recent employees</h2><p class="muted">Latest people added to your team</p></div><button class="text-btn" data-goto="employees">View directory →</button></div><div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>DEPARTMENT</th><th>POSITION</th><th>STATUS</th></tr></thead><tbody id="recentEmployees"></tbody></table></div></article>
+        <article class="panel quick-panel"><div class="panel-heading"><div><h2>Quick actions</h2><p class="muted">Common HR tasks</p></div></div><button class="quick-action" data-goto="employees"><span class="quick-icon blue">＋</span><span><b>Add an employee</b><small>Create a team member profile</small></span><i>→</i></button><button class="quick-action" data-goto="attendance"><span class="quick-icon green">✓</span><span><b>Mark attendance</b><small>Record daily presence</small></span><i>→</i></button><button class="quick-action" data-goto="leaves"><span class="quick-icon purple">▤</span><span><b>Review leave requests</b><small>Approve or decline requests</small></span><i>→</i></button></article>
+      </div>
+      <div class="notice"><span>ⓘ</span><div><b>Demo workspace</b><p>This version stores sample records in this browser. Use fictional data only; connect a secured backend before handling real employee information.</p></div></div>
+    </section>
+
+    <section class="page" id="page-employees">
+      <div class="page-heading"><div><p class="eyebrow">PEOPLE DIRECTORY</p><h1>Employees</h1><p class="muted">Manage your people, roles and team information.</p></div><button class="primary-btn" id="openEmployeeModal">＋ Add employee</button></div>
+      <div class="stat-grid three compact-stats"><article class="stat-card"><div class="stat-top"><span>All employees</span><span class="stat-icon blue">♙</span></div><strong id="employeeTotal">0</strong></article><article class="stat-card"><div class="stat-top"><span>Active</span><span class="stat-icon green">✓</span></div><strong id="employeeActive">0</strong></article><article class="stat-card"><div class="stat-top"><span>Departments</span><span class="stat-icon purple">▦</span></div><strong id="employeeDepartments">0</strong></article></div>
+      <article class="panel"><div class="toolbar"><label class="search-box"><span>⌕</span><input id="employeeSearch" placeholder="Search name, email, role..."></label><div class="toolbar-right"><select class="filter-select" id="departmentFilter"><option value="">All departments</option></select><select class="filter-select" id="statusFilter"><option value="">All statuses</option><option>Active</option><option>On Leave</option><option>Inactive</option></select><span class="result-count" id="employeeCount">0 employees</span></div></div>
+      <div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>DEPARTMENT</th><th>POSITION</th><th>JOINED</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="employeeTable"></tbody></table></div><div class="empty-state hidden" id="employeeEmpty">No matching employees. Try changing your search or add a team member.</div></article>
+    </section>
+
+    <section class="page" id="page-attendance">
+      <div class="page-heading"><div><p class="eyebrow">TIME & PRESENCE</p><h1>Attendance</h1><p class="muted">Track daily attendance and review team presence.</p></div><input class="date-chip" id="attendancePicker" type="date"></div>
+      <div class="stat-grid"><article class="stat-card"><div class="stat-top"><span>Present</span><span class="stat-icon green">✓</span></div><strong id="attPresent">0</strong></article><article class="stat-card"><div class="stat-top"><span>Absent</span><span class="stat-icon orange">×</span></div><strong id="attAbsent">0</strong></article><article class="stat-card"><div class="stat-top"><span>On leave</span><span class="stat-icon purple">▤</span></div><strong id="attOnLeave">0</strong></article><article class="stat-card"><div class="stat-top"><span>Not marked</span><span class="stat-icon blue">◷</span></div><strong id="attUnmarked">0</strong></article></div>
+      <article class="panel"><div class="panel-heading"><div><h2>Daily attendance register</h2><p class="muted" id="attendanceDate"></p></div><span class="soft-chip">Changes save automatically</span></div><div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>DEPARTMENT</th><th>ATTENDANCE STATUS</th></tr></thead><tbody id="attendanceTable"></tbody></table></div><div class="empty-state hidden" id="attendanceEmpty">Add employees first to record attendance.</div></article>
+    </section>
+
+    <section class="page" id="page-leaves">
+      <div class="page-heading"><div><p class="eyebrow">TIME OFF</p><h1>Leave management</h1><p class="muted">Review requests and keep leave records organised.</p></div><button class="primary-btn" id="openLeaveModal">＋ New request</button></div>
+      <div class="stat-grid three"><article class="stat-card"><div class="stat-top"><span>Pending</span><span class="stat-icon purple">◷</span></div><strong id="leavePending">0</strong></article><article class="stat-card"><div class="stat-top"><span>Approved</span><span class="stat-icon green">✓</span></div><strong id="leaveApproved">0</strong></article><article class="stat-card"><div class="stat-top"><span>Declined</span><span class="stat-icon orange">×</span></div><strong id="leaveDeclined">0</strong></article></div>
+      <article class="panel"><div class="toolbar"><label class="search-box"><span>⌕</span><input id="leaveSearch" placeholder="Search employee or leave type..."></label><select class="filter-select" id="leaveStatusFilter"><option value="">All requests</option><option>Pending</option><option>Approved</option><option>Declined</option></select></div><div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>LEAVE TYPE</th><th>DATES</th><th>DAYS</th><th>REASON</th><th>STATUS / ACTION</th></tr></thead><tbody id="leaveTable"></tbody></table></div><div class="empty-state hidden" id="leaveEmpty">No leave requests match these filters.</div></article>
+    </section>
+
+    <section class="page" id="page-payroll">
+      <div class="page-heading"><div><p class="eyebrow">COMPENSATION</p><h1>Payroll</h1><p class="muted">Review monthly salary estimates for your workforce.</p></div><button class="secondary-btn" id="exportPayroll">↓ Export payroll CSV</button></div>
+      <div class="stat-grid three"><article class="stat-card"><div class="stat-top"><span>Monthly payroll</span><span class="stat-icon blue">₹</span></div><strong id="payrollTotal">₹0</strong><small>Configured gross salaries</small></article><article class="stat-card"><div class="stat-top"><span>Average salary</span><span class="stat-icon green">↗</span></div><strong id="payrollAverage">₹0</strong><small>Across listed employees</small></article><article class="stat-card"><div class="stat-top"><span>Salary records</span><span class="stat-icon purple">▤</span></div><strong id="payrollRecords">0</strong><small>Employees with salary entered</small></article></div>
+      <article class="panel"><div class="panel-heading"><div><h2>Salary register</h2><p class="muted">Update monthly gross salary and estimated deductions.</p></div></div><div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>DEPARTMENT</th><th>GROSS (₹)</th><th>DEDUCTIONS (₹)</th><th>NET ESTIMATE (₹)</th><th>ACTION</th></tr></thead><tbody id="payrollTable"></tbody></table></div><div class="empty-state hidden" id="payrollEmpty">Add employees first to manage payroll.</div><p class="footnote">Payroll values are configurable demonstration estimates, not statutory payroll or tax calculations.</p></article>
+    </section>
+
+    <section class="page" id="page-performance">
+      <div class="page-heading"><div><p class="eyebrow">PEOPLE DEVELOPMENT</p><h1>Performance</h1><p class="muted">Capture review ratings, goals and manager feedback.</p></div></div>
+      <div class="stat-grid three"><article class="stat-card"><div class="stat-top"><span>Average rating</span><span class="stat-icon blue">★</span></div><strong id="averageRating">—</strong><small>Out of 5</small></article><article class="stat-card"><div class="stat-top"><span>Top performers</span><span class="stat-icon green">↗</span></div><strong id="topPerformers">0</strong><small>Rating of 4 or higher</small></article><article class="stat-card"><div class="stat-top"><span>Reviews recorded</span><span class="stat-icon purple">▤</span></div><strong id="reviewCount">0</strong><small>Employee review records</small></article></div>
+      <article class="panel"><div class="panel-heading"><div><h2>Team performance review</h2><p class="muted">Rate performance and record a development note.</p></div></div><div class="table-wrap"><table><thead><tr><th>EMPLOYEE</th><th>RATING</th><th>GOAL / FEEDBACK</th><th>ACTION</th></tr></thead><tbody id="performanceTable"></tbody></table></div><div class="empty-state hidden" id="performanceEmpty">Add employees to track performance.</div></article>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="page-heading"><div><p class="eyebrow">WORKSPACE PREFERENCES</p><h1>Settings</h1><p class="muted">Manage workspace details, appearance and your demo data.</p></div></div>
+      <div class="settings-grid">
+        <article class="panel settings-panel"><div class="panel-heading"><div><h2>Company profile</h2><p class="muted">Basic workspace information</p></div></div><form id="companyForm" class="settings-form"><label>Company name<input id="companyName" maxlength="80" value="StaffSync Demo Company"></label><label>Primary email<input id="companyEmail" type="email" maxlength="120" value="hello@staffsync.demo"></label><label>Default currency<select id="companyCurrency"><option value="INR">INR — Indian Rupee (₹)</option><option value="USD">USD — US Dollar ($)</option><option value="EUR">EUR — Euro (€)</option></select></label><button class="primary-btn" type="submit">Save workspace details</button></form></article>
+        <article class="panel settings-panel"><div class="panel-heading"><div><h2>Data management</h2><p class="muted">Export a copy or restore your demo workspace.</p></div></div><div class="settings-actions"><button class="secondary-btn" id="exportData">↓ Export backup (JSON)</button><label class="secondary-btn file-label">↑ Import backup<input id="importData" type="file" accept="application/json" hidden></label><button class="danger-btn" id="resetData">Reset demo data</button></div><div class="notice"><span>ⓘ</span><div><b>Local demo storage</b><p>Records are stored in this browser only. This does not provide secure accounts, server backups, access control or multi-device syncing.</p></div></div></article>
+      </div>
+      <article class="panel settings-panel"><div class="panel-heading"><div><h2>About StaffSync</h2><p class="muted">People operations workspace · Frontend demo build</p></div><span class="soft-chip">Version 2.0</span></div><p class="muted">This application is suitable for demonstrating front-end workflows with fictional data. A production deployment needs a secured API, database, authentication, authorisation, audit controls and privacy review.</p></article>
+    </section>
+    <footer class="app-footer">StaffSync <span>·</span> People operations, made clearer.</footer>
+  </main>
+</div>
+
+<div class="modal-backdrop hidden" id="employeeModal" role="dialog" aria-modal="true" aria-labelledby="employeeModalTitle"><div class="modal"><div class="modal-head"><div><p class="eyebrow">PEOPLE DIRECTORY</p><h2 id="employeeModalTitle">Add employee</h2></div><button class="close-btn" data-close="employeeModal" aria-label="Close">×</button></div><form id="employeeForm"><input id="empId" type="hidden"><label>Full name<input id="empName" required maxlength="70" placeholder="e.g. Aanya Sharma"></label><label>Work email<input id="empEmail" type="email" required maxlength="120" placeholder="name@company.com"></label><div class="form-row"><label>Department<input id="empDepartment" required maxlength="60" placeholder="e.g. Engineering"></label><label>Position<input id="empPosition" required maxlength="60" placeholder="e.g. Developer"></label></div><div class="form-row"><label>Joining date<input id="empJoined" type="date" required></label><label>Employment status<select id="empStatus"><option>Active</option><option>On Leave</option><option>Inactive</option></select></label></div><div class="modal-actions"><button type="button" class="secondary-btn" data-close="employeeModal">Cancel</button><button class="primary-btn" type="submit">Save employee</button></div></form></div></div>
+<div class="modal-backdrop hidden" id="leaveModal" role="dialog" aria-modal="true" aria-labelledby="leaveModalTitle"><div class="modal"><div class="modal-head"><div><p class="eyebrow">TIME OFF</p><h2 id="leaveModalTitle">New leave request</h2></div><button class="close-btn" data-close="leaveModal" aria-label="Close">×</button></div><form id="leaveForm"><label>Employee<select id="leaveEmployee" required></select></label><label>Leave type<select id="leaveType"><option>Casual Leave</option><option>Sick Leave</option><option>Earned Leave</option><option>Unpaid Leave</option></select></label><div class="form-row"><label>From<input id="leaveFrom" type="date" required></label><label>To<input id="leaveTo" type="date" required></label></div><label>Reason<textarea id="leaveReason" required maxlength="180" rows="3" placeholder="Brief reason for leave"></textarea></label><div class="modal-actions"><button type="button" class="secondary-btn" data-close="leaveModal">Cancel</button><button class="primary-btn" type="submit">Submit request</button></div></form></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="notification-popover hidden" id="notificationPopover"><strong>Workspace notifications</strong><p id="notificationText">You’re all caught up.</p><button class="text-btn" data-goto="leaves">Review leave requests →</button></div>
+<script src="script.js"></script>
+</body></html>
